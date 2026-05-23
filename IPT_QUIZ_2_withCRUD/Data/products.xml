@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Products>
+	<Product>
+		<ProductID>P001</ProductID>
+		<ProductName>Wireless Mouse</ProductName>
+		<Category>Electronics</Category>
+		<Price>599.00</Price>
+		<Quantity>50</Quantity>
+	</Product>
+	<Product>
+		<ProductID>P002</ProductID>
+		<ProductName>Mechanical Keyboard</ProductName>
+		<Category>Electronics</Category>
+		<Price>1299.00</Price>
+		<Quantity>30</Quantity>
+	</Product>
+	<Product>
+		<ProductID>P003</ProductID>
+		<ProductName>USB-C Hub</ProductName>
+		<Category>Accessories</Category>
+		<Price>899.00</Price>
+		<Quantity>75</Quantity>
+	</Product>
+	<Product>
+		<ProductID>P004</ProductID>
+		<ProductName>Laptop Stand</ProductName>
+		<Category>Accessories</Category>
+		<Price>450.00</Price>
+		<Quantity>40</Quantity>
+	</Product>
+	<Product>
+		<ProductID>P005</ProductID>
+		<ProductName>Webcam HD 1080p</ProductName>
+		<Category>Electronics</Category>
+		<Price>1750.00</Price>
+		<Quantity>20</Quantity>
+	</Product>
+</Products>

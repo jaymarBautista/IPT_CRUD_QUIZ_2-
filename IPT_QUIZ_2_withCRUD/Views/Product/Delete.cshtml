@@ -1,0 +1,158 @@
+﻿@model IPT_QUIZ_2_withCRUD.Models.Product
+@{
+    ViewData["Title"] = "Delete Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .confirm-card {
+            background: var(--surface);
+            border: 1px solid rgba(247,112,106,0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .warning-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(247,112,106,0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+            border: 2px solid rgba(247,112,106,0.25);
+        }
+
+        .confirm-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .confirm-subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-preview {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+
+            .preview-row:last-child {
+                border-bottom: none;
+            }
+
+        .preview-label {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .preview-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            flex: 1;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+            .btn-danger:hover {
+                background: #f95f58;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(247,112,106,0.35);
+            }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+            .btn-outline:hover {
+                color: var(--text);
+                border-color: var(--text);
+            }
+    </style>
+}
+
+<div class="confirm-card">
+    <div class="warning-icon">⚠️</div>
+    <h1 class="confirm-title">Delete Product?</h1>
+    <p class="confirm-subtitle">This action cannot be undone. The product will be permanently removed from the XML file.</p>
+
+    <div class="product-preview">
+        <div class="preview-row">
+            <span class="preview-label">Product ID</span>
+            <span class="preview-value">@Model.ProductID</span>
+        </div>
+        <div class="preview-row">
+            <span class="preview-label">Product Name</span>
+            <span class="preview-value">@Model.ProductName</span>
+        </div>
+        <div class="preview-row">
+            <span class="preview-label">Category</span>
+            <span class="preview-value">@Model.Category</span>
+        </div>
+        <div class="preview-row">
+            <span class="preview-label">Price</span>
+            <span class="preview-value">₱@Model.Price.ToString("N2")</span>
+        </div>
+        <div class="preview-row">
+            <span class="preview-label">Quantity</span>
+            <span class="preview-value">@Model.Quantity units</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="/Product" class="btn btn-outline">Cancel</a>
+        <form asp-action="Delete" method="post" style="flex:1; display:contents;">
+            <input type="hidden" name="id" value="@Model.ProductID" />
+            <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+        </form>
+    </div>
+</div>

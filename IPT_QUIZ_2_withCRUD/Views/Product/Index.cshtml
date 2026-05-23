@@ -1,0 +1,306 @@
+﻿@model List<IPT_QUIZ_2_withCRUD.Models.Product>
+@{
+    ViewData["Title"] = "Product Records";
+    ViewData["ActivePage"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background: #9180f9;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(124,106,247,0.35);
+            }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .btn-edit {
+            background: rgba(124,106,247,0.15);
+            color: var(--accent);
+            border: 1px solid rgba(124,106,247,0.3);
+        }
+
+            .btn-edit:hover {
+                background: rgba(124,106,247,0.25);
+                color: #fff;
+            }
+
+        .btn-delete {
+            background: rgba(247,112,106,0.12);
+            color: var(--danger);
+            border: 1px solid rgba(247,112,106,0.3);
+        }
+
+            .btn-delete:hover {
+                background: rgba(247,112,106,0.25);
+                color: #fff;
+            }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+            .stat-card:hover {
+                border-color: var(--accent);
+            }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+            .stat-value.accent {
+                color: var(--accent);
+            }
+
+            .stat-value.teal {
+                color: var(--accent3);
+            }
+
+        /* Table */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+        }
+
+            thead th {
+                padding: 14px 20px;
+                font-family: 'Syne', sans-serif;
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+                text-align: left;
+            }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+            tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            tbody tr:hover {
+                background: var(--surface2);
+            }
+
+        tbody td {
+            padding: 14px 20px;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .id-badge {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(124,106,247,0.12);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .category-tag {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(78,205,196,0.12);
+            color: var(--accent3);
+            border: 1px solid rgba(78,205,196,0.2);
+        }
+
+        .price-val {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .qty-val {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--muted);
+        }
+
+            .empty-state .icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                opacity: 0.4;
+            }
+
+            .empty-state p {
+                font-size: 1rem;
+            }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Product Records</h1>
+        <p class="page-subtitle">Manage your inventory from XML data source</p>
+    </div>
+    <a href="/Product/Create" class="btn btn-primary">
+        <span>＋</span> Add Product
+    </a>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value accent">@Model.Count</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Items in Stock</div>
+        <div class="stat-value teal">@Model.Sum(p => p.Quantity)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Value</div>
+        <div class="stat-value">₱@Model.Sum(p => p.Price * p.Quantity).ToString("N2")</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Categories</div>
+        <div class="stat-value">@Model.Select(p => p.Category).Distinct().Count()</div>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <div class="icon">📦</div>
+                            <p>No products found. Add your first product!</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td><span class="id-badge">@product.ProductID</span></td>
+                    <td>@product.ProductName</td>
+                    <td><span class="category-tag">@product.Category</span></td>
+                    <td><span class="price-val">₱@product.Price.ToString("N2")</span></td>
+                    <td><span class="qty-val">@product.Quantity</span></td>
+                    <td>
+                        <div class="actions">
+                            <a href="/Product/Edit/@product.ProductID" class="btn btn-sm btn-edit">Edit</a>
+                            <a href="/Product/Delete/@product.ProductID" class="btn btn-sm btn-delete">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
